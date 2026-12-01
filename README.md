@@ -83,7 +83,7 @@ To see a running Fig solution, clone and run the [Fig Quick Start](https://githu
 
 ### Built With
 
-* [dotnet 10](https://dotnet.microsoft.com/en-us/)
+* [dotnet 11](https://dotnet.microsoft.com/en-us/)
 * [Blazor](https://dotnet.microsoft.com/en-us/apps/aspnet/web-apps/blazor)
 
 <p align="right">(<a href="#top">back to top</a>)</p>

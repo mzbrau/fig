@@ -39,7 +39,7 @@ public static class FigResourceBuilderExtensions
     /// 
     /// var figApi = builder.AddFigApi("fig-api");
     /// 
-    /// builder.AddProject&lt;Projects.MyService&gt;("myservice")
+    /// builder.AddDotnetProject("myservice", "../MyService/MyService.csproj")
     ///     .WithReference(figApi);
     /// 
     /// builder.Build().Run();

@@ -29,10 +29,10 @@ var figWeb = builder.AddFigWeb("fig-web")
     .WithFigApiReference(figApi);
 
 // Reference Fig API in your services
-builder.AddProject<Projects.InventoryService>("inventoryservice")
+builder.AddDotnetProject("inventoryservice", "../InventoryService/InventoryService.csproj")
     .WithReference(figApi);
 
-builder.AddProject<Projects.OrderService>("orderservice")
+builder.AddDotnetProject("orderservice", "../OrderService/OrderService.csproj")
     .WithReference(figApi);
 
 builder.Build().Run();
@@ -151,7 +151,7 @@ For example, imagine your application is using a NATS message bus and Aspire is 
 var nats = builder.AddNats("nats")
     .WithLifetime(ContainerLifetime.Persistent);
 
-builder.AddProject<Projects.InventoryService>("inventoryservice")
+builder.AddDotnetProject("inventoryservice", "../InventoryService/InventoryService.csproj")
     .WithReference(nats);
 ```
 

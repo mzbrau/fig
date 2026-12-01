@@ -4,7 +4,7 @@ sidebar_position: 2
 
 # Client Configuration
 
-`Fig.Client` targets .NET Standard 2.0, so it can be used from .NET Framework and modern .NET hosts. This page focuses on ASP.NET Core (`WebApplication.CreateBuilder`) on .NET 8 or later. Fig API and Fig Web currently run on .NET 10.
+`Fig.Client` targets .NET Standard 2.0, so it can be used from .NET Framework and modern .NET hosts. This page focuses on ASP.NET Core (`WebApplication.CreateBuilder`) on .NET 8 or later. Fig API and Fig Web currently run on .NET 11.
 
 For a copy-paste walkthrough, see the [Introduction](./intro.md) or the [Add Fig with AI](./guides/0-add-with-ai.md) playbook. The [AspNetApi example](https://github.com/mzbrau/fig/blob/main/examples/Fig.Examples.AspNetApi/Program.cs) is the canonical reference.
 

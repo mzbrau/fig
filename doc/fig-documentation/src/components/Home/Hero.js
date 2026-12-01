@@ -38,7 +38,7 @@ export default function Hero({children}) {
           </Link>
         </div>
         <ul className={styles.proofChips}>
-          <li>.NET 10</li>
+          <li>.NET 11</li>
           <li>Apache 2.0</li>
           <li>Aspire</li>
         </ul>

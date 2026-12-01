@@ -5,7 +5,7 @@ namespace Fig.Api.Reports.Rendering
 {
     /// <summary>
     /// Stand-ins for Razor-generated component types when Stryker runs.
-    /// Stryker cannot load the .NET 10 Razor source generator (ReferencesNewerCompiler),
+    /// Stryker cannot load the .NET 11 Razor source generator (ReferencesNewerCompiler),
     /// so these stubs keep Fig.Api compiling under STRYKER_RUNNING=1.
     /// </summary>
     public class ReportDocument : ComponentBase
