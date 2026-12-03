@@ -52,7 +52,10 @@ jobs:
     - name: Setup .NET
       uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: ${{ env.DOTNET_VERSION }}
+        # Stryker 5.2 is a net10-targeted tool; install both so it can start under .NET 11 CI.
+        dotnet-version: |
+          11.0.x
+          10.0.x
 
     - name: Restore Stryker tool
       run: dotnet tool restore

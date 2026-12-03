@@ -10,6 +10,7 @@ Fig is a .NET 11.0 microservices configuration management solution consisting of
 - Install .NET 11.0 SDK: `curl -sSL https://dot.net/v1/dotnet-install.sh | bash /dev/stdin --version 11.0.100 --install-dir $HOME/.dotnet`
 - Add to PATH: `export PATH="$HOME/.dotnet:$PATH"`
 - Verify installation: `dotnet --version` (should show 11.0.100 or later)
+- Mutation testing (`dotnet-stryker` 5.2) also needs a .NET 10 runtime/SDK installed alongside .NET 11
 
 ### Building and Testing
 **CRITICAL TIMING - NEVER CANCEL these commands:**

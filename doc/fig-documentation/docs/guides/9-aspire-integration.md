@@ -10,10 +10,11 @@ sidebar_position: 9
 
 Before you can use Fig with .NET Aspire, you need to:
 
-1. Have a .NET Aspire application set up (AppHost project)
-2. Install the Fig.Aspire NuGet package in your AppHost project:
+1. Have an Aspire **17+** AppHost project set up
+2. Reference `Aspire.Hosting.Dotnet` (required for `AddDotnetProject`) and install the Fig.Aspire NuGet package in your AppHost project:
 
 ```xml
+<PackageReference Include="Aspire.Hosting.Dotnet" Version="17.0.0" />
 <PackageReference Include="Fig.Aspire" Version="latest" />
 ```
 
