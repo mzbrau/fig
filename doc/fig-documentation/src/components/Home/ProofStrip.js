@@ -3,7 +3,7 @@ import styles from './home.module.css';
 
 const ITEMS = [
   {title: 'Apache 2.0', body: 'Open source. No per-request cloud tax.'},
-  {title: '.NET 10', body: 'Native configuration provider for ASP.NET.'},
+  {title: '.NET 11', body: 'Native configuration provider for ASP.NET.'},
   {title: 'Aspire', body: 'Run API and Web in your AppHost in one line.'},
   {title: 'Encrypted at rest', body: 'Setting values are encrypted in the database.'},
   {title: 'Secrets stay off the browser', body: 'Secret settings are never sent to Fig Web.'},

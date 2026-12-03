@@ -17,7 +17,7 @@ permissions:
   contents: read
 
 env:
-  DOTNET_VERSION: '10.0.x'
+  DOTNET_VERSION: '11.0.x'
   DOTNET_CLI_TELEMETRY_OPTOUT: 1
   DOTNET_SKIP_FIRST_TIME_EXPERIENCE: 1
   STRYKER_RUNNING: 1
@@ -52,7 +52,10 @@ jobs:
     - name: Setup .NET
       uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: ${{ env.DOTNET_VERSION }}
+        # Stryker 5.2 is a net10-targeted tool; install both so it can start under .NET 11 CI.
+        dotnet-version: |
+          11.0.x
+          10.0.x
 
     - name: Restore Stryker tool
       run: dotnet tool restore

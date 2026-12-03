@@ -6,7 +6,7 @@ sidebar_position: 15
 
 ## Libraries that made Fig possible
 
-- dotnet 10
+- dotnet 11
 - MinVer
 - Newtonsoft.Json
 - NJsonSchema

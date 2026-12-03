@@ -432,7 +432,7 @@ public static class DashboardComponentDataBinder
             }
         }
 
-        // Jint object literals become ExpandoObject under .NET 10, which implements
+        // Jint object literals become ExpandoObject under .NET 11, which implements
         // IDictionary<string, object> but NOT non-generic IDictionary. Handle generic
         // dictionaries before IEnumerable (ExpandoObject enumerates as KeyValuePairs).
         if (data is IDictionary<string, object?> stringObjectDict)

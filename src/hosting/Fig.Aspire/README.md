@@ -4,7 +4,10 @@
 
 ## Installation
 
+Fig.Aspire requires Aspire 17+. Your AppHost also needs `Aspire.Hosting.Dotnet` if you use `AddDotnetProject` for your own services:
+
 ```bash
+dotnet add package Aspire.Hosting.Dotnet
 dotnet add package Fig.Aspire
 ```
 
@@ -19,7 +22,7 @@ var builder = DistributedApplication.CreateBuilder(args);
 
 var figApi = builder.AddFigApi("fig-api");
 
-builder.AddProject<Projects.MyService>("myservice")
+builder.AddDotnetProject("myservice", "../MyService/MyService.csproj")
     .WithReference(figApi);
 
 builder.Build().Run();

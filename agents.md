@@ -1,7 +1,7 @@
 # Agents Guide
 
 ## Solution overview
-- Fig is a .NET 10 microservices configuration management solution.
+- Fig is a .NET 11 microservices configuration management solution.
 - Projects live under src/ (API, web, client, common, hosting, integrations, tools, tests).
 - Examples and documentation live under examples/ and doc/.
 
@@ -18,7 +18,7 @@
 - For user-provided JSON, use safe JsonSerializerSettings (`TypeNameHandling.None` or whitelisted binders as needed).
 
 ## Stryker / report Razor stubs
-- Mutation testing sets `STRYKER_RUNNING=1`. Under that flag, Fig.Api disables Razor compilation (the .NET 10 Razor source generator cannot load in Stryker) and compiles type stubs instead.
+- Mutation testing sets `STRYKER_RUNNING=1`. Under that flag, Fig.Api disables Razor compilation (the .NET 11 Razor source generator cannot load in Stryker) and compiles type stubs instead.
 - When adding a report `.razor` view under `src/api/Fig.Api/Reports/Rendering/`, also add a matching stub class in [`src/api/Fig.Api/Reports/StrykerStubs/RazorComponentStubs.cs`](src/api/Fig.Api/Reports/StrykerStubs/RazorComponentStubs.cs) (same name and namespace as the generated component).
 - Smoke-check before pushing report UI changes: `STRYKER_RUNNING=1 dotnet build src/api/Fig.Api/Fig.Api.csproj -c Release`.
 
