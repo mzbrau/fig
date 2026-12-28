@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .codetour/scripts/check-staleness.mjs"
+          }
+        ],
+        "_codetour": "1.0"
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "version": "0",
+  "delivery": "bundle",
+  "viewerVersion": "0.1.0",
+  "github": {
+    "owner": "mzbrau",
+    "repo": "fig"
+  },
+  "setup": "done",
+  "site": {
+    "kind": "docusaurus",
+    "dir": "doc/fig-documentation",
+    "out": "doc/fig-documentation/static/codetour-viewer"
+  }
+}

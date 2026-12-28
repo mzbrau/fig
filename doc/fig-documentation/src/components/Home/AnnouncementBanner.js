@@ -6,8 +6,8 @@ export default function AnnouncementBanner() {
     <a
       href="https://github.com/mzbrau/fig/releases"
       className={styles.banner}>
-      <span className={styles.bannerKicker}>Fig 4.0</span>
-      <span className={styles.bannerTitle}>Fig 4.0 is Now Available!</span>
+      <span className={styles.bannerKicker}>Fig 4.1</span>
+      <span className={styles.bannerTitle}>Fig 4.1 is Now Available!</span>
       <span className={styles.bannerSubtitle}>
         Discover the exciting new features and improvements
       </span>

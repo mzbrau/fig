@@ -4,7 +4,7 @@ sidebar_position: 1
 
 # Introduction
 
-Fig is a complete solution for managing settings across .NET microservices. Applications register a strongly typed settings class through the `Fig.Client` NuGet package. The Fig API stores those settings, and the Fig web application is where operators view, edit, and audit them.
+Fig is a complete solution for managing settings across .NET microservices. The current release is Fig 4.1. Fig API and Fig Web run on .NET 11. Applications register a strongly typed settings class through the `Fig.Client` NuGet package. The Fig API stores those settings, and the Fig web application is where operators view, edit, and audit them.
 
 :::tip Add with AI
 

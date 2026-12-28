@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "hooks": {
+    "stop": [
+      {
+        "command": "node .codetour/hooks/cursor/codetour-stop.mjs",
+        "loop_limit": 5
+      }
+    ]
+  }
+}
