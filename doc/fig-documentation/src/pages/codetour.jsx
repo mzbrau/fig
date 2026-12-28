@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import Layout from '@theme/Layout';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import { useLocation } from '@docusaurus/router';
 
 export default function CodeTourPage() {
   const viewer = useBaseUrl('/codetour-viewer/');
   const bridge = useBaseUrl('/codetour-viewer/codetour-embed.js');
+  const { search } = useLocation();
   const [src, setSrc] = useState(null);
 
   useEffect(() => {
@@ -13,8 +15,8 @@ export default function CodeTourPage() {
       script.src = bridge;
       document.head.appendChild(script);
     }
-    setSrc(viewer + window.location.search);
-  }, [viewer, bridge]);
+    setSrc(viewer + search);
+  }, [viewer, bridge, search]);
 
   return (
     <Layout title="CodeTour" description="Interactive map of this project's features" noFooter>
