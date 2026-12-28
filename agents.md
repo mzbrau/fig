@@ -119,3 +119,82 @@ Most features should result in API tests and unit tests. Only user-visible workf
 - Fast-running tests are preferred where they provide equivalent confidence.
 - Every bug fix should ideally include a regression test at the most appropriate level.
 - When deciding where a test belongs, favour the lowest level that can effectively verify the behaviour.
+
+<!-- BEGIN: CodeTour integration -->
+## CodeTour feature graph
+
+This project uses CodeTour to show feature logic as a semantic flow graph.
+The data lives in `.codetour/features.json`. You (the AI) maintain it.
+
+### Triggers
+
+**Trigger 1: First scan**
+If `.codetour/features.json` is missing or has no `version` field, and there is no `.codetour/monorepo.json`:
+→ Run `.codetour/prompts/scan.md` (it routes to monorepo / light / heavy / planning / SDD, then adds a tour and a quiz)
+
+**Trigger 2: After every code change**
+After you finish a change, before you reply:
+→ Run `.codetour/prompts/sync.md` (it also keeps step notes, line ranges, the tour, and the quiz up to date)
+
+Skip when the change is style/refactor/rename only (but correct paths and line ranges of code that moved), or the user asked you to skip.
+
+**Trigger 3: Explicit user request**
+"Refresh the feature graph", "update codetour", "scan the project" → follow the strategy above.
+
+**Trigger 4: Fill in or redo one part**
+"Backfill codetour" → run the Backfill scenario in `.codetour/prompts/sync.md` (notes, line ranges, and a missing tour or quiz)
+"Generate a tour" → run `.codetour/prompts/scan-tour.md`
+"Generate a quiz" → run `.codetour/prompts/scan-quiz.md`
+"Scan application X" in a monorepo → run the application step in `.codetour/prompts/scan-monorepo.md`
+
+**Trigger 5: Hosted viewer setup**
+If `.codetour/viewer.json` has `setup: "pending"`:
+→ Run `.codetour/prompts/setup-viewer.md` to connect the viewer to a docs site or GitHub Pages
+
+### Project stage
+
+CodeTour supports four stages:
+
+- **SDD project** (`.specify/` / `.trellis/` / `.bmad-core/` / non-toolkit `.agents/skills/` and similar, with genuine spec/PRD docs) → `scan.md` routes to `scan-sdd.md` and **consumes spec/PRD docs**, not source (most accurate, fewest tokens). Ignore `.agents/skills/codetour/`.
+- **Planning stage** (docs only, no code) → `scan.md` routes to `scan-planning.md` and writes a planning graph; every feature is tagged `planned`
+- **Implementation stage** (code exists) → `scan.md` routes to light/heavy and writes the real graph
+- **Mixed stage** (partly implemented) → `sync.md` upgrades `planned` features that this turn actually implemented
+
+### Checkpoint protocol (important)
+
+Large tasks (5+ files) must be split into checkpoints. **Sync after each logical closure.** Do not wait until the whole task is done.
+
+- A logical closure is a user-visible, independently verifiable slice (for example "add cart API + table + button")
+- Flow: implement closure 1 → sync → implement closure 2 → sync → ... → final integrity check
+- After everything is done, check coverage / relations / epic_flow / refs / validator
+
+See the Checkpoint protocol section in `.codetour/prompts/sync.md`.
+
+### Core constraints
+
+- Do not modify files under `.codetour/prompts/` or `.codetour/scripts/`
+- Do not modify a feature with `locked: true`
+- Do not rename existing ids (deprecate with `tags: ['deprecated']`)
+- Do not skip validation
+- `step.name` must be a verb phrase in the language set by `manifest.lang` (default English)
+- `flow.kind` is required
+- Every step has a `note` (1-2 plain sentences) and refs with exact `lines`
+- After writing, run `node .codetour/scripts/validate-features.mjs`; exit code 1 must be fixed
+
+### Reference files
+
+- Schema + example: `.codetour/prompts/_schema.md`
+- Rules: `.codetour/prompts/_rules.md`
+- Scan: `.codetour/prompts/scan.md`
+- Monorepo: `.codetour/prompts/scan-monorepo.md` (data in `.codetour/monorepo.json`, checked by `.codetour/scripts/validate-monorepo.mjs`)
+- Hosted viewer: `.codetour/prompts/setup-viewer.md`
+- Sync: `.codetour/prompts/sync.md`
+- Tour: `.codetour/prompts/scan-tour.md`
+- Quiz: `.codetour/prompts/scan-quiz.md`
+- Validator: `.codetour/scripts/validate-features.mjs`
+- Incremental patch: `.codetour/scripts/apply-patch.mjs` (preferred sync output)
+- Data: `.codetour/features.json`
+- Hooks (optional reminders): `.codetour/hooks/README.md`
+
+> Before you scan or sync, tell the user what you are about to do.
+<!-- END: CodeTour integration -->

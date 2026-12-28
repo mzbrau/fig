@@ -84,6 +84,7 @@ const config = {
             position: 'left',
             label: 'Documentation',
           },
+          { to: '/codetour', label: 'CodeTour', position: 'left' },
           /* {to: '/blog', label: 'Blog', position: 'left'}, */
           {
             type: 'docsVersionDropdown',

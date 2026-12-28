@@ -4,7 +4,7 @@ sidebar_position: 13
 
 # Fig Version 3.x to 4.0 Migration Guide
 
-Fig 4.0 is the current documentation. Use this page when you upgrade from 3.x.
+Fig 4.1 is the current release. Use this page when you upgrade from 3.x.
 
 ## Breaking changes
 
